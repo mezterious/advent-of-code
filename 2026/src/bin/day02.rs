@@ -1,7 +1,11 @@
-fn part1(input: &str) -> usize {
-    let pattern = String::from("roygbv");
+use std::collections::HashMap;
+use std::iter::repeat_n;
 
-    let mut iter = pattern.chars().cycle().skip(1);
+fn part1(input: &str) -> usize {
+    let ring_forwards = String::from("roygbv");
+
+    // puzzle always starts at r so we need to skip the first item
+    let mut iter = ring_forwards.chars().cycle().skip(1);
     let mut total_distance = 0;
 
     for target in input.trim().chars() {
@@ -17,8 +21,23 @@ fn part1(input: &str) -> usize {
     total_distance
 }
 
-fn part2(input: &str) -> u32 {
-    todo!()
+fn part2(input: &str) -> usize {
+    let ring_backwards = String::from("rvbgyo");
+
+    let mut waypoint_counts = HashMap::new();
+    for char in input.chars() {
+        let count = waypoint_counts.entry(char).or_insert(0);
+        *count += 1;
+    }
+
+    let mut new_instruction = String::new();
+    for char in ring_backwards.chars() {
+        if let Some(&count) = waypoint_counts.get(&char) {
+            new_instruction.extend(repeat_n(char, count));
+        }
+    }
+
+    part1(&new_instruction)
 }
 
 fn main() -> std::io::Result<()> {
@@ -38,8 +57,11 @@ mod tests {
         assert_eq!(part1("vvvvvv"), 35);
     }
 
-    // #[test]
-    /*fn part2_example() {
-        assert_eq!(part2(EXAMPLE), 0);
-    }*/
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2("rybryb"), 32);
+        assert_eq!(part2("vrvbvg"), 33);
+        assert_eq!(part2("groovyyoyo"), 55);
+        assert_eq!(part2("roygbvroygbvroygbv"), 103);
+    }
 }
