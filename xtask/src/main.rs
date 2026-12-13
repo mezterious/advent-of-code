@@ -8,11 +8,11 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 const DAY_TEMPLATE: &str = r#"fn part1(input: &str) -> usize {
-    0
+    todo!()
 }
 
 fn part2(input: &str) -> usize {
-    0
+    todo!()
 }
 
 common::main!(part1, part2);
